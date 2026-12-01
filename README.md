@@ -33,3 +33,11 @@ a bit easier to navigate!)
     * `tag` - optional tag, if present then use this rev of the templates
   * `plugins` - plugins recommended to install for working with this environment
  
+## Testing a target environment locally
+
+To test a target environment definition file locally, set the path to the file in the Spin manifest target definition:
+
+```toml
+# `spin.toml`
+application.targets = [{ path = "..." }]
+```

@@ -1,0 +1,45 @@
+default = { worlds = [
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/platform@0.27.2" }
+] }
+
+[triggers]
+
+[triggers.http]
+worlds = [
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/http-trigger-async@0.27.2" },
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/http-trigger-async-rc20260315@0.27.2" },
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/http-trigger@0.27.2" },
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/http-trigger-rc20231018@0.27.2" },
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/http-trigger-rc20231110@0.27.2" },
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/http-trigger-legacy@0.27.2" }
+]
+capabilities = ["local_service_chaining", "middleware"]
+
+[triggers.redis]
+worlds = [
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/redis-trigger@0.27.2" },
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/redis-trigger-legacy@0.27.2" }
+]
+
+[triggers.mqtt]
+worlds = [
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/mqtt-trigger@0.27.2" },
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/mqtt-trigger-legacy@0.27.2" }
+]
+
+[triggers.sqs]
+worlds = [
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/sqs-trigger@0.27.2" }
+]
+
+[triggers.command]
+worlds = [
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/command-trigger-async@0.27.2" },
+  { reference = "ghcr.io/spinframework/containerd-shim-spin/wit:0.27.2", world = "spinkube:containerd-shim-spin/command-trigger@0.27.2" }
+]
+
+[metadata]
+plugins = ["kube"]
+
+# The Containerd shim for Spin does not host its own templates. Users should specify `application.targets = ["containerd-shim-spin@0.27.2"]` in
+# their spin.toml files and the target will be evaluated at build time.
