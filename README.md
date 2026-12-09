@@ -27,6 +27,10 @@ a bit easier to navigate!)
   * `<trigger-type>`
     * `worlds` - array of worlds to accept when this trigger is in play
     * `capabilities` - lockfile capabilities that the host provides when this trigger is in play
+* `configuration` - constraints on the values of certain capabilities in `spin.toml` - apps that require values not in the list will be rejected
+  * `key_value_stores` - permitted KV store labels
+  * `sqlite_databases` - permitted SQLite database labels
+  * `ai_models` - permitted LLMs
 * `metadata` (all optional)
   * `templates` - Spin app templates recommended for developing for this environment
     * `url` - the git repo containing templates for this environment
