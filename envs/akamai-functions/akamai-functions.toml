@@ -1,10 +1,3 @@
-default = { worlds = [
-  { reference = "ghcr.io/fermyon/akamai-functions/wit:1.0.0", world = "akamai:functions/platform@1.0.0" },
-  { reference = "ghcr.io/fermyon/akamai-functions/wit:1.1.0", world = "akamai:functions/platform-async@1.1.0" },
-  { reference = "ghcr.io/fermyon/akamai-functions/wit:1.1.1", world = "akamai:functions/platform-async@1.1.1" },
-  { reference = "ghcr.io/fermyon/akamai-functions/wit:1.2.0", world = "akamai:functions/platform-async@1.2.0" }
-] }
-
 [configuration]
 key_value_stores = ["default"]
 sqlite_databases = []
